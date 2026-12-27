@@ -6,74 +6,76 @@ Add-Type -AssemblyName System.Drawing
 # --- 1. قاموس اللغات (عربي / إنجليزي) ---
 $strings = @{
     "EN" = @{
-        Title          = "Firewall Orphan Cleaner"
-        StatusReady    = "Click 'Scan Firewall' to detect rules for deleted programs."
-        StatusScanning = "Scanning Windows Firewall rules... please wait."
-        StatusNone     = "Great! No orphaned firewall rules were found."
-        StatusFound    = "Found {0} orphaned rule(s). Showing: {1}."
-        StatusDeleted  = "Deleted {0} rule(s) successfully. Remaining: {1}."
-        SearchLabel    = "Search / Filter:"
-        ColName        = "Display Name"
-        ColDir         = "Direction"
-        ColAction      = "Action"
-        ColStatus      = "Drive Status"
-        ColPath        = "Missing Program Path"
-        DriveOK        = "Connected"
-        DriveMissing   = "Disconnected Drive!"
-        BtnScan        = "Scan Firewall"
-        BtnSelectAll   = "Select / Deselect All"
-        BtnExport      = "Export CSV"
-        BtnRestore     = "Restore Backup"
-        BtnBackup      = "Backup Rules"
-        BtnDelete      = "Delete Selected"
-        CtxCopyPath    = "Copy Program Path"
-        CtxOpenFolder  = "Open Parent Folder"
-        CtxGoogle      = "Search Rule on Google"
-        MsgBackupOK    = "Backup saved successfully to:`n{0}"
-        MsgRestoreOK   = "Firewall rules restored successfully from:`n{0}"
-        MsgRestoreConf = "Are you sure you want to restore firewall rules from:`n{0}?`nThis will overwrite current firewall policies."
-        MsgExportOK    = "Results exported successfully to:`n{0}"
-        MsgNoFolder    = "The parent folder does not exist on this PC."
-        MsgBackupTitle = "Success"
-        MsgNoSel       = "Please select at least one rule before deleting."
-        MsgWarnTitle   = "Warning"
-        MsgConfirm     = "Are you sure you want to delete {0} selected firewall rule(s)?`n(Taking a backup first is recommended)"
-        MsgConfirmTtl  = "Confirm Deletion"
+        Title            = "Firewall Orphan Cleaner"
+        StatusReady      = "Click 'Scan Firewall' to detect rules for deleted programs."
+        StatusScanning   = "Scanning Windows Firewall rules... please wait."
+        StatusNone       = "Great! No orphaned firewall rules were found."
+        StatusFound      = "Found {0} orphaned rule(s). Showing: {1}."
+        StatusDeleted    = "Deleted {0} rule(s) successfully. Remaining: {1}."
+        StatusDelFailed  = "Deleted {0} rule(s), failed {1}. Remaining: {2}."
+        SearchLabel      = "Search / Filter:"
+        ColName          = "Display Name"
+        ColDir           = "Direction"
+        ColAction        = "Action"
+        ColStatus        = "Drive Status"
+        ColPath          = "Missing Program Path"
+        DriveOK          = "Connected"
+        DriveMissing     = "Disconnected Drive!"
+        BtnScan          = "Scan Firewall"
+        BtnSelectAll     = "Select / Deselect All"
+        BtnExport        = "Export CSV"
+        BtnRestore       = "Restore Backup"
+        BtnBackup        = "Backup Rules"
+        BtnDelete        = "Delete Selected"
+        CtxCopyPath      = "Copy Program Path"
+        CtxOpenFolder    = "Open Parent Folder"
+        CtxGoogle        = "Search Rule on Google"
+        MsgBackupOK      = "Backup saved successfully to:`n{0}"
+        MsgRestoreOK     = "Firewall rules restored successfully from:`n{0}"
+        MsgRestoreConf   = "Are you sure you want to restore firewall rules from:`n{0}?`nThis will overwrite current firewall policies."
+        MsgExportOK      = "Results exported successfully to:`n{0}"
+        MsgNoFolder      = "The parent folder does not exist on this PC."
+        MsgBackupTitle   = "Success"
+        MsgNoSel         = "Please select at least one rule before deleting."
+        MsgWarnTitle     = "Warning"
+        MsgConfirm       = "Are you sure you want to delete {0} selected firewall rule(s)?`n(Taking a backup first is recommended)"
+        MsgConfirmTtl    = "Confirm Deletion"
     }
     "AR" = @{
-        Title          = "منظّف قواعد الجدار الناري اليتيمة"
-        StatusReady    = "اضغط على 'فحص الجدار الناري' لاكتشاف قواعد البرامج المحذوفة."
-        StatusScanning = "جارٍ فحص قواعد جدار الحماية... يرجى الانتظار."
-        StatusNone     = "ممتاز! لا توجد أي قواعد يتيمة لبرامج محذوفة."
-        StatusFound    = "تم العثور على {0} قاعدة يتيمة. المعروض حالياً: {1}."
-        StatusDeleted  = "تم حذف {0} قاعدة بنجاح. المتبقي في القائمة: {1}."
-        SearchLabel    = "بحث / فلترة:"
-        ColName        = "الاسم (DisplayName)"
-        ColDir         = "الاتجاه"
-        ColAction      = "الإجراء"
-        ColStatus      = "حالة القرص"
-        ColPath        = "مسار البرنامج المفقود (Program)"
-        DriveOK        = "متصل"
-        DriveMissing   = "قرص غير متصل!"
-        BtnScan        = "فحص الجدار الناري"
-        BtnSelectAll   = "تحديد / إلغاء الكل"
-        BtnExport      = "تصدير CSV"
-        BtnRestore     = "استعادة نسخة"
-        BtnBackup      = "نسخة احتياطية"
-        BtnDelete      = "حذف المحدد"
-        CtxCopyPath    = "نسخ المسار"
-        CtxOpenFolder  = "فتح المجلد"
-        CtxGoogle      = "البحث في Google"
-        MsgBackupOK    = "تم حفظ النسخة الاحتياطية بنجاح في:`n{0}"
-        MsgRestoreOK   = "تمت استعادة إعدادات الجدار الناري بنجاح من:`n{0}"
-        MsgRestoreConf = "هل أنت متأكد من استعادة القواعد من:`n{0}؟`nسيتم استبدال الإعدادات الحالية للجدار الناري."
-        MsgExportOK    = "تم تصدير النتائج بنجاح إلى:`n{0}"
-        MsgNoFolder    = "المجلد الرئيسي غير موجود على الجهاز."
-        MsgBackupTitle = "نجاح"
-        MsgNoSel       = "يرجى تحديد قاعدة واحدة على الأقل قبل الحذف."
-        MsgWarnTitle   = "تنبيه"
-        MsgConfirm     = "هل أنت متأكد من حذف {0} قاعدة محددة من جدار الحماية؟`n(يُنصح بأخذ نسخة احتياطية أولاً)"
-        MsgConfirmTtl  = "تأكيد الحذف"
+        Title            = "منظّف قواعد الجدار الناري اليتيمة"
+        StatusReady      = "اضغط على 'فحص الجدار الناري' لاكتشاف قواعد البرامج المحذوفة."
+        StatusScanning   = "جارٍ فحص قواعد جدار الحماية... يرجى الانتظار."
+        StatusNone       = "ممتاز! لا توجد أي قواعد يتيمة لبرامج محذوفة."
+        StatusFound      = "تم العثور على {0} قاعدة يتيمة. المعروض حالياً: {1}."
+        StatusDeleted    = "تم حذف {0} قاعدة بنجاح. المتبقي في القائمة: {1}."
+        StatusDelFailed  = "تم حذف {0} قاعدة بنجاح، وفشل حذف {1}. المتبقي في القائمة: {2}."
+        SearchLabel      = "بحث / فلترة:"
+        ColName          = "الاسم (DisplayName)"
+        ColDir           = "الاتجاه"
+        ColAction        = "الإجراء"
+        ColStatus        = "حالة القرص"
+        ColPath          = "مسار البرنامج المفقود (Program)"
+        DriveOK          = "متصل"
+        DriveMissing     = "قرص غير متصل!"
+        BtnScan          = "فحص الجدار الناري"
+        BtnSelectAll     = "تحديد / إلغاء الكل"
+        BtnExport        = "تصدير CSV"
+        BtnRestore       = "استعادة نسخة"
+        BtnBackup        = "نسخة احتياطية"
+        BtnDelete        = "حذف المحدد"
+        CtxCopyPath      = "نسخ المسار"
+        CtxOpenFolder    = "فتح المجلد"
+        CtxGoogle        = "البحث في Google"
+        MsgBackupOK      = "تم حفظ النسخة الاحتياطية بنجاح في:`n{0}"
+        MsgRestoreOK     = "تمت استعادة إعدادات الجدار الناري بنجاح من:`n{0}"
+        MsgRestoreConf   = "هل أنت متأكد من استعادة القواعد من:`n{0}؟`nسيتم استبدال الإعدادات الحالية للجدار الناري."
+        MsgExportOK      = "تم تصدير النتائج بنجاح إلى:`n{0}"
+        MsgNoFolder      = "المجلد الرئيسي غير موجود على الجهاز."
+        MsgBackupTitle   = "نجاح"
+        MsgNoSel         = "يرجى تحديد قاعدة واحدة على الأقل قبل الحذف."
+        MsgWarnTitle     = "تنبيه"
+        MsgConfirm       = "هل أنت متأكد من حذف {0} قاعدة محددة من جدار الحماية؟`n(يُنصح بأخذ نسخة احتياطية أولاً)"
+        MsgConfirmTtl    = "تأكيد الحذف"
     }
 }
 
@@ -81,6 +83,7 @@ $currentLang = if ((Get-Culture).TwoLetterISOLanguageName -eq "ar") { "AR" } els
 $state = "Ready"
 $lastCount = 0
 $lastDeleted = 0
+$lastFailed = 0
 $allOrphans = New-Object System.Collections.Generic.List[PSObject]
 
 # --- 2. إعداد النافذة الرئيسية ---
@@ -248,7 +251,13 @@ function Update-Language {
         "Scanning" { $lblStatus.Text = $t.StatusScanning }
         "None"     { $lblStatus.Text = $t.StatusNone }
         "Found"    { Refresh-ListView }
-        "Deleted"  { $lblStatus.Text = ($t.StatusDeleted -f $script:lastDeleted, $script:allOrphans.Count) }
+        "Deleted"  {
+            if ($script:lastFailed -gt 0) {
+                $lblStatus.Text = ($t.StatusDelFailed -f $script:lastDeleted, $script:lastFailed, $script:allOrphans.Count)
+            } else {
+                $lblStatus.Text = ($t.StatusDeleted -f $script:lastDeleted, $script:allOrphans.Count)
+            }
+        }
     }
 }
 
@@ -327,7 +336,12 @@ $btnScan.Add_Click({
             [System.Windows.Forms.Application]::DoEvents()
         }
 
+        # البحث السريع في القاموس مع بديل احتياطي مباشر عند اختلاف InstanceID عن Name
         $app = $filterMap[$rule.Name]
+        if (-not $app) {
+            $app = ($rule | Get-NetFirewallApplicationFilter -ErrorAction SilentlyContinue).Program
+        }
+
         if ($app -and $app -ne "Any" -and $app -ne "System" -and $app -notmatch "WindowsApps" -and $app -notmatch "^%SystemRoot%") {
             $expanded = [System.Environment]::ExpandEnvironmentVariables($app)
             if (-not (Test-Path -LiteralPath $expanded)) {
@@ -409,13 +423,19 @@ $btnDelete.Add_Click({
     $confirm = [System.Windows.Forms.MessageBox]::Show(($t.MsgConfirm -f $checked.Count), $t.MsgConfirmTtl, "YesNo", "Question")
     if ($confirm -eq "Yes") {
         $deleted = 0
+        $failed = 0
         foreach ($item in $checked) {
             $r = $item.Tag
-            Remove-NetFirewallRule -Name $r.Name -ErrorAction SilentlyContinue
-            [void]$script:allOrphans.Remove($r)
-            $deleted++
+            try {
+                Remove-NetFirewallRule -Name $r.Name -ErrorAction Stop
+                [void]$script:allOrphans.Remove($r)
+                $deleted++
+            } catch {
+                $failed++
+            }
         }
         $script:lastDeleted = $deleted
+        $script:lastFailed = $failed
         $script:state = "Deleted"
         Refresh-ListView
         Update-Language
